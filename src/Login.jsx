@@ -86,16 +86,16 @@ export default function Login() {
 
           <form onSubmit={handleSubmit}>
             <TextField
-              label={translations[lang].username}
               fullWidth
               margin="dense"
               size="small"
+              placeholder={translations[lang].username}
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               sx={{ mb: 1.5, fontSize: "0.85rem" }}
             />
             <TextField
-              label={translations[lang].password}
+              placeholder={translations[lang].password}
               type="password"
               fullWidth
               margin="dense"

@@ -45,27 +45,51 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-d
 import Login from "./Login";
 import DashboardLayout from "./DashboardLayout";
 import HomeContainer from "./pages/HomeContainer";
+import MainLayout from "./layout/MainLayout";
 
 function App() {
   //const isLoggedIn = !!localStorage.getItem("token"); // simple auth check
-  const isLoggedIn = true
+  const isLoggedIn = false
   return (
-    <Router>
-      <Routes>
-        <Route
-          path="/"
-          element={isLoggedIn ? <Navigate to="/dashboard/home" /> : <Login />}
-        />
-        <Route
-          path="/dashboard"
-          element={isLoggedIn ? <DashboardLayout /> : <Navigate to="/" />}
-        >
-          {/* <Route path="home" element={<Home />} /> */}
-          <Route path="home" element={<HomeContainer />} />
+    <div style={{
+      width: '100%',
+      height: "100vh",
+      margin: '0 auto',
+      marginTop: -10   // center horizontally
+    }}>
+      {/* <Router>
+        <Routes>
+          <Route
+            path="/"
+            element={isLoggedIn ? <Navigate to="/dashboard/home" /> : <Login />}
+          />
+          <Route
+            path="/dashboard"
+            element={isLoggedIn ? <MainLayout /> : <Navigate to="/" />}
+          >
 
-        </Route>
-      </Routes>
-    </Router>
+            <Route path="home" element={<HomeContainer />} />
+
+          </Route>
+        </Routes>
+      </Router> */}
+      <Router>
+        <Routes>
+          <Route
+            path="/"
+            element={<Login />}
+          />
+          <Route
+            path="/dashboard"
+            element={<MainLayout />}
+          >
+
+            <Route path="home" element={<HomeContainer />} />
+
+          </Route>
+        </Routes>
+      </Router>
+    </div>
   );
 }
 
